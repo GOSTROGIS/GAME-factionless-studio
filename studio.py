@@ -16,6 +16,9 @@ ANGLES = ('front','side','rear','combat')
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
+def json_digest(value):
+    return digest(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode('utf8'))
+
 def validated_glb(data):
     if data[:4] != b'glTF' or struct.unpack_from('<II',data,4) != (2,len(data)):
         raise ValueError('Invalid binary glTF')
@@ -84,7 +87,7 @@ def validate_submission(folder, create=False):
         hashes[v]=digest(data)
     if len(set(hashes.values()))!=4:raise ValueError('Four distinct angles are required')
     manifest={'actor':actor,'group':INDEX['group'],'modelSha256':digest(model),'portraitSha256':original,'views':hashes,
-              'reviewSha256':digest((folder/'review.json').read_bytes()),'webglSha256':digest((folder/'webgl.json').read_bytes())}
+              'reviewSha256':json_digest(notes),'webglSha256':json_digest(web)}
     path=folder/'submission.json'
     if create:path.write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8')
     elif json.loads(path.read_text())!=manifest:raise ValueError('Stale submission manifest: '+actor)

@@ -32,6 +32,8 @@ def promote(actor,prod,game,mode):
            base+'/visual-release.json':(sub/'review.json').read_bytes(),base+'/webgl-pose-review.json':(sub/'webgl.json').read_bytes(),
            base+'/submission.json':(sub/'submission.json').read_bytes()}
     for angle in subrec['views']:files[base+'/individual-design-views/'+angle+'.webp']=(sub/(angle+'.webp')).read_bytes()
+    for path in files:
+        if path.endswith('.json'):files[path]=files[path].replace(b'\r\n',b'\n')
     if mode=='stage':
         manifest=read(root/'manifest.json')
         for path,blob in files.items():
