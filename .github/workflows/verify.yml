@@ -1,0 +1,22 @@
+name: Studio verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Verify the roster, model packages, paintings and runtime receipts
+        run: python3 studio.py verify
+      - name: Restore an actor and open its editable Blender scene
+        run: |
+          set -eu
+          actor=$(python3 -c "import json; print(json.load(open('roster.json'))['actors'][0]['id'])")
+          python3 studio.py restore "$actor" "$RUNNER_TEMP/march"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender > "$RUNNER_TEMP/blender-install.log"
+          blender -b --python-exit-code 1 -P edit_actor.py -- "$RUNNER_TEMP/march/march-painted-candidates/$actor.glb" "$RUNNER_TEMP/actor.blend"
+          test -s "$RUNNER_TEMP/actor.blend"
