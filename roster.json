@@ -574,7 +574,8 @@
       "folio": 21,
       "panel": 1,
       "sourceSha256": "b915fc2e3507b9c3c1099b68b0146493258de0de1e549616b7eedcd971bebfb4",
-      "publicationAtHandoff": "studio candidate"
+      "publicationAtHandoff": "studio candidate",
+      "rearSha256": "4ae4c3897495bd971f3c5011c6674288b42dc39f16f238e70f43965ee887809c"
     },
     {
       "id": "runa_folden",
@@ -587,7 +588,8 @@
       "folio": 21,
       "panel": 2,
       "sourceSha256": "b915fc2e3507b9c3c1099b68b0146493258de0de1e549616b7eedcd971bebfb4",
-      "publicationAtHandoff": "studio candidate"
+      "publicationAtHandoff": "studio candidate",
+      "rearSha256": "7916e37be4905d92adb0573bbd436ed6872f608291dbc105817d1605831f6539"
     },
     {
       "id": "ivo_nesset",
@@ -628,7 +630,8 @@
       "folio": 23,
       "panel": 1,
       "sourceSha256": "ba3d112757fa977bb34fedf912bb859ac0fc1199fed04e603aa912978ea34fd2",
-      "publicationAtHandoff": "studio candidate"
+      "publicationAtHandoff": "studio candidate",
+      "rearSha256": "20f9b57f10e3784bed682d006ece51f764b6f15e0a84993c7a5131247f0bf8aa"
     },
     {
       "id": "sel_ard",
@@ -641,7 +644,8 @@
       "folio": 23,
       "panel": 2,
       "sourceSha256": "ba3d112757fa977bb34fedf912bb859ac0fc1199fed04e603aa912978ea34fd2",
-      "publicationAtHandoff": "studio candidate"
+      "publicationAtHandoff": "studio candidate",
+      "rearSha256": "9ca0f31dd20b73e445a15d7170b95a32bc0f283c793fa35f133288fb4d7bb676"
     },
     {
       "id": "taney_bell",
@@ -654,7 +658,8 @@
       "folio": 24,
       "panel": 1,
       "sourceSha256": "e57f9753ba9f98bf80a199be5557af861549ef65f28310fddaafbd74a3bd643c",
-      "publicationAtHandoff": "studio candidate"
+      "publicationAtHandoff": "studio candidate",
+      "rearSha256": "64735e47ad03dd63ed512d360c33c3801677c15163f40e322d1bbb9e02470bae"
     },
     {
       "id": "rem_vell",
@@ -667,7 +672,8 @@
       "folio": 24,
       "panel": 2,
       "sourceSha256": "e57f9753ba9f98bf80a199be5557af861549ef65f28310fddaafbd74a3bd643c",
-      "publicationAtHandoff": "studio candidate"
+      "publicationAtHandoff": "studio candidate",
+      "rearSha256": "3a039935b1d76028eee480ea4aa310093868b359f646e217b78b586fdadd6240"
     },
     {
       "id": "ysol_knot",
@@ -680,7 +686,8 @@
       "folio": 25,
       "panel": 1,
       "sourceSha256": "dce71be56c20af504b2d5d5ae5b0d3c470171d9276bce8957d7395f75793f307",
-      "publicationAtHandoff": "studio candidate"
+      "publicationAtHandoff": "studio candidate",
+      "rearSha256": "bea6d5f8d4b827ffe0615c5288e73f19105f856d9e528f0dfb363614f7fdff78"
     },
     {
       "id": "dara_quin",
@@ -693,7 +700,8 @@
       "folio": 25,
       "panel": 2,
       "sourceSha256": "dce71be56c20af504b2d5d5ae5b0d3c470171d9276bce8957d7395f75793f307",
-      "publicationAtHandoff": "studio candidate"
+      "publicationAtHandoff": "studio candidate",
+      "rearSha256": "3c68fffe36dcf62fc17bc13aa96aa17ac604c534579444c2728c0bd235d75bfa"
     },
     {
       "id": "tarin_foss",
@@ -1070,7 +1078,8 @@
       "folio": 39,
       "panel": 1,
       "sourceSha256": "fd7f323fbaa0898364270572094bae82e05ad31537493fa2f7907a57a905e86b",
-      "publicationAtHandoff": "studio candidate"
+      "publicationAtHandoff": "studio candidate",
+      "rearSha256": "872b10bb2cea02b1a8b6cc6c61d7c02e29f2decc7abd8e8555872bd0a1ceea4f"
     },
     {
       "id": "viko_plank",
@@ -1083,7 +1092,8 @@
       "folio": 39,
       "panel": 2,
       "sourceSha256": "fd7f323fbaa0898364270572094bae82e05ad31537493fa2f7907a57a905e86b",
-      "publicationAtHandoff": "studio candidate"
+      "publicationAtHandoff": "studio candidate",
+      "rearSha256": "beb707f6b7ad33f510a93ee1aaa2bc7955ed8890976657168b7343b0d3ea7bbc"
     },
     {
       "id": "enna_hake",

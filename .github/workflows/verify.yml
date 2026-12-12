@@ -16,7 +16,13 @@ jobs:
           set -eu
           actor=$(python3 -c "import json; print(json.load(open('roster.json'))['actors'][0]['id'])")
           python3 studio.py restore "$actor" "$RUNNER_TEMP/march"
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq blender > "$RUNNER_TEMP/blender-install.log"
-          blender -b --python-exit-code 1 -P edit_actor.py -- "$RUNNER_TEMP/march/march-painted-candidates/$actor.glb" "$RUNNER_TEMP/actor.blend"
+          curl -fsSL --retry 3 https://download.blender.org/release/Blender4.5/blender-4.5.10-linux-x64.tar.xz -o "$RUNNER_TEMP/blender.tar.xz"
+          echo "198a4248b38899af661aa9241cebd746394eaddbfafbeb53152440de80b118f7  $RUNNER_TEMP/blender.tar.xz" | sha256sum -c -
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/blender-4.5.10-linux-x64/blender" -b --python-exit-code 1 -P edit_actor.py -- "$RUNNER_TEMP/march/march-painted-candidates/$actor.glb" "$RUNNER_TEMP/actor.blend"
           test -s "$RUNNER_TEMP/actor.blend"
+      - name: Exercise reviewed submissions through both promotion stages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/promotion-env"
+          "$RUNNER_TEMP/promotion-env/bin/pip" install pillow
+          "$RUNNER_TEMP/promotion-env/bin/python" test_promotion.py
